@@ -88,10 +88,11 @@ a{color:var(--teal)}
 #stage{position:relative;flex:1 1 0;min-height:0;display:grid;place-items:center;touch-action:none}
 #cv{display:block;border-radius:14px;background:#0b0a09 center bottom/cover no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 40px rgba(0,0,0,.55);touch-action:none}
 #lives{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:4px;pointer-events:none}
-#banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.96);text-align:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}
-#banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#banner b{display:block;font:600 34px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 22px rgba(45,212,191,.45)}
-#banner small{display:block;margin-top:8px;font:500 13px/1 var(--disp);letter-spacing:.32em;text-transform:uppercase;color:var(--teal2);text-shadow:0 1px 8px #000}
+/* wave / life callouts: compact pill at the top edge of the playfield, see-through, never in the middle */
+#banner{position:absolute;left:50%;top:8px;transform:translate(-50%,-4px);max-width:calc(100% - 24px);text-align:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;background:rgba(5,4,10,.45);border-radius:12px;padding:5px 14px 6px}
+#banner.show{opacity:.92;transform:translate(-50%,0)}
+#banner b{display:block;font:600 20px/1.05 var(--disp);overflow:hidden;text-overflow:ellipsis;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 22px rgba(45,212,191,.45)}
+#banner small{display:block;margin-top:4px;font:500 10px/1.2 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--teal2);text-shadow:0 1px 8px #000}
 #toast{position:absolute;left:50%;top:10px;transform:translateX(-50%) translateY(-6px);max-width:calc(100% - 16px);font-size:13px;line-height:1.35;color:var(--ink);background:rgba(18,17,15,.94);border:1px solid rgba(45,212,191,.5);padding:7px 12px;border-radius:12px;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;z-index:3}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 /* touch controls */
