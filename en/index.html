@@ -289,6 +289,7 @@ a{color:var(--teal)}
 @media (max-width:900px), (pointer:coarse){
   .qrfig, #mQr, #wQr{display:none !important}
 }
+#bnS:empty{display:none}
 </style>
 </head>
 <body>
@@ -1041,11 +1042,11 @@ function handle(e) {
     case 'ground': spawn(e.x, GROUND - 1, 5, [10, 2], 18, .3, 1, 30, 1.2, -1.57); break;
     case 'mystery': if (running && !paused) ufoStart(); break;
     case 'mysteryGone': ufoStop(); break;
-    case 'mysteryHit': ufoStop(); sfx('mysteryHit'); spawn(e.x, e.y, 40, [6, 7, 8, 3], 60, .8, 1.8, 15); ring(e.x, e.y, 16, '#ff4d5a', .5); ring(e.x, e.y, 10, '#ffd166', .4); pop(e.x, e.y + 8, '+' + e.pts, '#ffd166', true); toast(t('mysteryPts', { p: e.pts })); flash = .25; break;
-    case 'playerHit': ufoStop(); sfx('boom'); shake = 5; flash = .6; spawn(e.x, e.y, 60, [8, 1, 11, 6, 7], 70, 1, 2, 25); ring(e.x, e.y, 22, '#99f6e4', .6); ring(e.x, e.y, 14, '#ff4d5a', .5); banner(t('lifeLost'), ''); try { navigator.vibrate && navigator.vibrate(120); } catch (x) {} break;
+    case 'mysteryHit': ufoStop(); sfx('mysteryHit'); spawn(e.x, e.y, 40, [6, 7, 8, 3], 60, .8, 1.8, 15); ring(e.x, e.y, 16, '#ff4d5a', .5); ring(e.x, e.y, 10, '#ffd166', .4); pop(e.x, e.y + 8, '+' + e.pts, '#ffd166', true);  flash = .25; break;
+    case 'playerHit': ufoStop(); sfx('boom'); shake = 5; flash = .6; spawn(e.x, e.y, 60, [8, 1, 11, 6, 7], 70, 1, 2, 25); ring(e.x, e.y, 22, '#99f6e4', .6); ring(e.x, e.y, 14, '#ff4d5a', .5);  try { navigator.vibrate && navigator.vibrate(120); } catch (x) {} break;
     case 'respawn': playerBlink = 1.2; break;
     case 'life': sfx('life'); toast(t('extraLife')); break;
-    case 'cleared': ufoStop(); sfx('clear'); banner(t('cleared', { w: e.wave }), ''); stats.waves++; saveStats(); track('wave-' + Math.min(e.wave, 10)); break;
+    case 'cleared': ufoStop(); sfx('clear');  stats.waves++; saveStats(); track('wave-' + Math.min(e.wave, 10)); break;
     case 'waveEnd': saveGame(); openWin(); break;
     case 'invaded': shake = 6; flash = .4; break;
     case 'over': ufoStop(); sfx('over'); gameOver(); break;
@@ -1110,10 +1111,10 @@ function startGame(fresh, wave, opts) {window.StopWisdom&&StopWisdom.hide();
   }
   var quick = !!(opts && opts.quick); // game-over "play again" only: back in control at once
   running = true; paused = false; acc = 0; lastTs = 0; intro = quick ? 0 : 1.1; reanchor(); bunkerCache = [];
-  if (quick) hideBanner(); else banner(t('waveBanner', { w: g.wave }), t('ready'));
+  if (quick) hideBanner(); else banner(t('waveBanner', { w: g.wave }), '');
   sfx('start'); saveGame(); updHud(); req();
 }
-function nextWave() { SK.nextWave(g); bunkerCache = []; hideAll(); running = true; paused = false; intro = 1.1; acc = 0; lastTs = 0; banner(t('waveBanner', { w: g.wave }), t('ready')); sfx('start'); saveGame(); updHud(); req(); }
+function nextWave() { SK.nextWave(g); bunkerCache = []; hideAll(); running = true; paused = false; intro = 1.1; acc = 0; lastTs = 0; banner(t('waveBanner', { w: g.wave }), ''); sfx('start'); saveGame(); updHud(); req(); }
 function pauseGame(show) { if (!running || paused) { if (show && running) showPause(); return; } paused = true; ufoStop(); saveGame(); keys.left = keys.right = keys.fire = false; btn.left = btn.right = btn.fire = false; dragEnd(); setBtns(); if (show) showPause(); }
 function resumeGame() { if (!running) return; hide('pause'); paused = false; lastTs = 0; acc = 0; if (g && g.mystery && !prefs.mute) ufoStart(); req(); }
 function showPause() { $('pTitle').textContent = t('pausedT'); show('pause'); }
