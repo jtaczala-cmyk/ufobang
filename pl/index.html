@@ -290,13 +290,56 @@ a{color:var(--teal)}
   .qrfig, #mQr, #wQr{display:none !important}
 }
 #bnS:empty{display:none}
+
+/* ===== graphics polish: start / home / juice ===== */
+button.s60-start,a.s60-start,span.s60-start{
+ --s60-red:#e11d2a;--s60-ring:#fff;--s60-size:clamp(112px,min(36vw,19vh),156px);
+ position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;
+ box-sizing:border-box!important;width:var(--s60-size)!important;height:var(--s60-size)!important;min-width:0!important;min-height:0!important;max-width:none!important;
+ margin:14px auto 10px!important;padding:0!important;
+ border:calc(var(--s60-size)*0.067) solid var(--s60-ring)!important;border-radius:50%!important;
+ background:var(--s60-red)!important;color:#fff!important;
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-weight:900!important;
+ font-size:calc(var(--s60-size)*.18)!important;line-height:1!important;letter-spacing:.08em!important;text-indent:.08em;text-transform:uppercase!important;text-align:center!important;
+ text-shadow:none!important;text-decoration:none!important;
+ box-shadow:0 8px 18px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.08)!important;
+ cursor:pointer!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+ animation:s60-start-glow 2.2s ease-in-out infinite!important;filter:none!important;
+ transition:transform .08s ease,box-shadow .08s ease!important;flex:none!important}
+button.s60-start::after,a.s60-start::after,span.s60-start::after{
+ content:"";position:absolute;right:18%;bottom:16%;
+ width:calc(var(--s60-size)*.075);height:calc(var(--s60-size)*.075);
+ border-radius:50%;background:#fff;pointer-events:none}
+button.s60-start:hover{transform:scale(1.03)}
+button.s60-start:active{transform:translateY(2px) scale(.97)!important;animation:none!important;box-shadow:0 3px 8px rgba(0,0,0,.35)!important}
+button.s60-start:focus-visible{outline:4px solid #fff!important;outline-offset:6px!important}
+button.s60-start .bt{display:flex!important;flex-direction:column!important;align-items:center!important}
+button.s60-start .bt small{display:none!important}
+@keyframes s60-start-glow{0%,100%{box-shadow:0 8px 18px rgba(0,0,0,.28),0 0 0 0 rgba(225,29,42,0)}50%{box-shadow:0 10px 22px rgba(0,0,0,.32),0 0 0 8px rgba(225,29,42,.28)}}
+@media (prefers-reduced-motion:reduce){button.s60-start,a.s60-start{animation:none!important;transition:none!important}}
+@media (max-height:700px){button#mNew.s60-start{--s60-size:120px}}
+.homebtn{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.35);touch-action:manipulation}
+.homebtn img{width:44px;height:44px;display:block;border-radius:50%}
+.homebtn:active{transform:scale(.94)}
+.homelink{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:10px auto 2px;min-height:44px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:var(--ink);text-decoration:none;font:600 14px/1 var(--disp);letter-spacing:.04em;touch-action:manipulation}
+#over .s60B,#pause .s60B,#menu .s60B{display:none!important}
+.homelink img{width:32px;height:32px;border-radius:50%;display:block}
+#menu .seo-lead,#menu .pts{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important;border:0!important}
+#menu .hero{margin-bottom:2px}
+#menu .tbl{margin-top:6px}
+#menu .tbl img{height:36px;image-rendering:pixelated}
+.hart img{image-rendering:pixelated}
+.hs b.pop{animation:scorepop .38s ease-out}
+@keyframes scorepop{0%{transform:scale(1)}35%{transform:scale(1.28);color:#fde68a}100%{transform:scale(1)}}
+#s60back{display:none!important}
+#cv{image-rendering:auto}
 </style>
 </head>
 <body>
 <div id="app">
   <header id="top">
-    <div class="brand"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#12110f" stroke="#f5f1e8" stroke-width="2"/><path d="M6 21v-6a9 9 0 0 1 18 0v6h-5v-3a4 4 0 0 0-8 0v3z" fill="#2dd4bf"/><path d="M14 4h2v7h-2z" fill="#e11d2a"/><circle cx="15" cy="12.5" r="1.6" fill="#fde2e2"/></svg>
-      <div class="bname"><b id="bName">Ufobang</b><small>Stop60</small></div></div>
+    <a class="homebtn" id="homeBtn" href="https://stop60.no/" aria-label="stop60.no" title="stop60.no"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20720%20720%22%20role%3D%22img%22%20aria-label%3D%22Stop60%20%E2%80%94%20STOP60.no%22%3E%3Ctitle%3EStop60%20%E2%80%94%20STOP60.no%20%28stop%2C%20IBM%20Plex%20Sans%20Bold%29%3C/title%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22350%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22302%22%20fill%3D%22%23e11d2a%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M181.97999999999996%20350.0Q164.49999999999997%20350.0%20152.53999999999996%20344.365Q140.57999999999998%20338.73%20131.14999999999998%20328.38L151.15999999999997%20308.14Q157.59999999999997%20315.27%20165.41999999999996%20319.40999999999997Q173.23999999999998%20323.55%20183.12999999999997%20323.55Q193.24999999999997%20323.55%20197.15999999999997%20320.44500000000005Q201.07%20317.34000000000003%20201.07%20312.05Q201.07%20307.45%20198.195%20305.15Q195.32%20302.85%20188.87999999999997%20301.93L175.76999999999998%20300.32Q162.2%20298.48%20153.11499999999998%20293.88Q144.02999999999997%20289.28000000000003%20139.54499999999996%20281.57500000000005Q135.05999999999997%20273.87%20135.05999999999997%20263.06Q135.05999999999997%20245.57999999999998%20147.70999999999998%20234.655Q160.35999999999999%20223.73000000000002%20181.97999999999996%20223.73000000000002Q194.63%20223.73000000000002%20203.36999999999998%20225.91500000000002Q212.10999999999996%20228.10000000000002%20218.66499999999996%20232.35500000000002Q225.21999999999997%20236.61%20231.2%20242.59L211.64999999999998%20262.6Q205.89999999999998%20256.85%20198.65499999999997%20253.51500000000001Q191.40999999999997%20250.18%20183.82%20250.18Q175.30999999999997%20250.18%20171.515%20252.94Q167.71999999999997%20255.7%20167.71999999999997%20260.3Q167.71999999999997%20265.13%20170.36499999999998%20267.775Q173.01%20270.42%20180.36999999999998%20271.57L193.93999999999997%20273.41Q213.71999999999997%20275.94%20223.72499999999997%20285.025Q233.72999999999996%20294.11%20233.72999999999996%20309.75Q233.72999999999996%20321.25%20227.28999999999996%20330.45000000000005Q220.84999999999997%20339.65000000000003%20209.23499999999996%20344.82500000000005Q197.61999999999998%20350.0%20181.97999999999996%20350.0Z%20M319.52%20347.24H299.28Q281.79999999999995%20347.24%20272.59999999999997%20338.27Q263.4%20329.3%20263.4%20312.05V252.94H246.37999999999997V226.49H254.89Q261.78999999999996%20226.49%20264.31999999999994%20223.155Q266.84999999999997%20219.82%20266.84999999999997%20213.61V193.83H297.44V226.49H321.36V252.94H297.44V320.79H319.52Z%20M394.03999999999996%20350.0Q376.3299999999999%20350.0%20363.67999999999995%20342.295Q351.03%20334.59000000000003%20344.24499999999995%20320.33000000000004Q337.4599999999999%20306.07%20337.4599999999999%20286.75Q337.4599999999999%20267.2%20344.24499999999995%20253.17Q351.03%20239.14%20363.67999999999995%20231.435Q376.3299999999999%20223.73000000000002%20394.03999999999996%20223.73000000000002Q411.74999999999994%20223.73000000000002%20424.4%20231.435Q437.04999999999995%20239.14%20443.8349999999999%20253.17Q450.61999999999995%20267.2%20450.61999999999995%20286.75Q450.61999999999995%20306.07%20443.8349999999999%20320.33000000000004Q437.04999999999995%20334.59000000000003%20424.4%20342.295Q411.74999999999994%20350.0%20394.03999999999996%20350.0ZM394.03999999999996%20323.09000000000003Q404.15999999999997%20323.09000000000003%20409.67999999999995%20316.765Q415.19999999999993%20310.44%20415.19999999999993%20299.17V274.56Q415.19999999999993%20263.06%20409.67999999999995%20256.85Q404.15999999999997%20250.64%20394.03999999999996%20250.64Q384.15%20250.64%20378.515%20256.85Q372.87999999999994%20263.06%20372.87999999999994%20274.56V299.17Q372.87999999999994%20310.44%20378.515%20316.765Q384.15%20323.09000000000003%20394.03999999999996%20323.09000000000003Z%20M474.77%20393.24V226.49H508.81V246.73000000000002H509.96Q512.49%20236.61%20521.575%20230.17000000000002Q530.66%20223.73000000000002%20542.39%20223.73000000000002Q557.8%20223.73000000000002%20568.035%20230.97500000000002Q578.27%20238.22%20583.56%20252.25Q588.85%20266.28%20588.85%20286.75Q588.85%20307.22%20583.56%20321.365Q578.27%20335.51%20568.035%20342.755Q557.8%20350.0%20542.39%20350.0Q530.66%20350.0%20521.575%20343.445Q512.49%20336.89%20509.96%20327.0H508.81V393.24ZM531.12%20322.40000000000003Q540.78%20322.40000000000003%20547.105%20315.5Q553.43%20308.6%20553.43%20297.33V276.4Q553.43%20264.9%20547.105%20258.115Q540.78%20251.32999999999998%20531.12%20251.32999999999998Q524.68%20251.32999999999998%20519.6199999999999%20253.39999999999998Q514.56%20255.47%20511.68499999999995%20259.495Q508.81%20263.52%20508.81%20269.04V304.69Q508.81%20310.21000000000004%20511.68499999999995%20314.235Q514.56%20318.26%20519.6199999999999%20320.33000000000004Q524.68%20322.40000000000003%20531.12%20322.40000000000003Z%22/%3E%3Cg%20transform%3D%22translate%28-85.077%2C0%29%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M348.6%20414.9H310.2V413.3Q310.2%20405%20305%20399.5Q299.8%20394%20289.9%20394Q279.8%20394%20274.1%20401Q268.3%20408%20268.3%20419.8V432.3Q274.6%20426.7%20283.2%20423.9Q291.9%20421.1%20299.6%20421.1Q314.5%20421.1%20326.5%20426.4Q338.4%20431.6%20345.3%20441.8Q352.2%20452%20352.2%20466.4Q352.2%20490.9%20335.3%20504.5Q318.4%20518%20289.3%20518Q256.7%20518%20240.9%20500.3Q225%20482.5%20225%20445.2Q225%20402.8%20240.6%20383.9Q256.3%20365%20289.3%20365Q316.2%20365%20332.4%20378Q348.6%20391%20348.6%20414.9ZM268.3%20467.9Q268.3%20478%20273.7%20483.5Q279.1%20489%20289.3%20489Q299.6%20489%20305.1%20483.7Q310.6%20478.5%20310.6%20468.4Q310.6%20458.3%20305.1%20452.6Q299.6%20446.9%20289.5%20446.9Q279.3%20446.9%20273.8%20452.4Q268.3%20457.8%20268.3%20467.9ZM495%20441.5Q495%20478.7%20480.9%20498.3Q466.7%20518%20432%20518Q397.1%20518%20383%20498.3Q368.8%20478.7%20368.8%20441.5Q368.8%20404.3%20383%20384.7Q397.1%20365%20432%20365Q466.7%20365%20480.9%20384.7Q495%20404.3%20495%20441.5ZM411.3%20430.8V452Q411.3%20471.8%20416.1%20480.4Q420.8%20489%20432%20489Q443.2%20489%20447.8%20480.4Q452.3%20471.8%20452.3%20452V430.8Q452.3%20411%20447.8%20402.5Q443.2%20394%20432%20394Q420.8%20394%20416.1%20402.6Q411.3%20411.2%20411.3%20430.8Z%22/%3E%3C/g%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22nonzero%22%20d%3D%22M415.923%2C504.827a11.723%2C11.723%200%201%200%2023.447%2C0a11.723%2C11.723%200%201%200%20-23.447%2C0z%20M445.16987500000005%20516.55V432.73999999999995H472.35012500000005V441.15Q477.68612500000006%20436.51%20483.4390000000001%20433.9Q489.19187500000004%20431.28999999999996%20495.52837500000004%20431.28999999999996Q501.531375%20431.28999999999996%20505.45000000000005%20433.8275Q509.368625%20436.36499999999995%20511.36962500000004%20440.78749999999997Q513.370625%20445.21%20513.370625%20450.86499999999995V516.55H486.35712500000005V454.19999999999993Q486.35712500000005%20451.155%20485.18987500000003%20449.55999999999995Q484.022625%20447.965%20480.854375%20447.965Q479.18687500000004%20447.965%20476.93575000000004%20448.76249999999993Q474.68462500000004%20449.55999999999995%20472.35012500000005%20451.01V516.55Z%20M558.2263750000001%20518.0Q547.8878750000001%20518.0%20540.3007500000001%20514.9549999999999Q532.7136250000001%20511.90999999999997%20528.6282500000001%20505.81999999999994Q524.5428750000001%20499.72999999999996%20524.5428750000001%20490.59499999999997V458.69499999999994Q524.5428750000001%20449.55999999999995%20528.6282500000001%20443.46999999999997Q532.7136250000001%20437.38%20540.3007500000001%20434.335Q547.8878750000001%20431.28999999999996%20558.2263750000001%20431.28999999999996Q568.5648750000001%20431.28999999999996%20576.152%20434.335Q583.7391250000001%20437.38%20587.9078750000001%20443.46999999999997Q592.0766250000001%20449.55999999999995%20592.0766250000001%20458.69499999999994V490.59499999999997Q592.0766250000001%20499.72999999999996%20587.9078750000001%20505.81999999999994Q583.7391250000001%20511.90999999999997%20576.152%20514.9549999999999Q568.5648750000001%20518.0%20558.2263750000001%20518.0ZM558.393125%20502.34Q561.0611250000001%20502.34%20562.5618750000001%20501.10749999999996Q564.0626250000001%20499.87499999999994%20564.6462500000001%20497.62749999999994Q565.2298750000001%20495.37999999999994%20565.2298750000001%20492.18999999999994V457.09999999999997Q565.2298750000001%20453.90999999999997%20564.6462500000001%20451.66249999999997Q564.0626250000001%20449.41499999999996%20562.5618750000001%20448.18249999999995Q561.0611250000001%20446.94999999999993%20558.393125%20446.94999999999993Q555.7251250000002%20446.94999999999993%20554.2243750000001%20448.18249999999995Q552.7236250000001%20449.41499999999996%20552.0566250000002%20451.66249999999997Q551.3896250000001%20453.90999999999997%20551.3896250000001%20457.09999999999997V492.18999999999994Q551.3896250000001%20495.37999999999994%20552.0566250000002%20497.62749999999994Q552.7236250000001%20499.87499999999994%20554.2243750000001%20501.10749999999996Q555.7251250000002%20502.34%20558.393125%20502.34Z%22/%3E%3C/svg%3E%0A" alt="" width="44" height="44" /></a>
+    <div class="brand"><div class="bname"><b id="bName">Ufobang</b><small>Stop60</small></div></div>
     <button class="ibtn" id="langBtn" aria-label="Language">NO</button>
     <button class="ibtn" id="muteBtn" aria-label="Dźwięk" aria-pressed="false"></button>
     <button class="ibtn" id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
@@ -329,7 +372,7 @@ a{color:var(--teal)}
   <div class="tbl" id="mTbl"></div>
   <p id="mBest"></p>
   <button class="btn main" id="mContinue" hidden><span class="bt"><span data-t="continue">Kontynuuj grę</span><small id="mContInfo"></small></span></button>
-  <button class="btn" id="mNew"><span class="bt"><span data-t="newGame">START</span><small data-t="newGameSub">Fala 1 · 3 życia</small></span></button>
+  <button class="btn s60-start" id="mNew"><span class="bt"><span data-t="newGame">START</span><small data-t="newGameSub">Fala 1 · 3 życia</small></span></button>
   <button class="btn tl" id="mDaily"><span class="bt"><span data-t="daily">Dzienna fala</span><small data-t="dailySub">Ta sama dla wszystkich dziś</small></span></button>
   <button class="tg" id="mAuto" role="switch" aria-checked="false"><span><span data-t="autofire">Autostrzał</span><small data-t="autofireSub">Przy przyciskach i klawiaturze: działo strzela samo</small></span><i class="sw"></i></button>
   <button class="tg" id="mBtns" role="switch" aria-checked="false"><span><span data-t="btnMode">Przyciski zamiast przesuwania</span><small data-t="btnModeSub">◀ ▶ i przycisk Strzał pod planszą</small></span><i class="sw"></i></button>
@@ -377,6 +420,7 @@ a{color:var(--teal)}
   <pre id="overGrid" hidden></pre>
   <div class="optin" id="oOpt"><label class="lbl2" for="oNick" data-t="nickLbl">Nick</label><div class="nickrow"><input class="nick" id="oNick" type="text" maxlength="16" autocomplete="nickname" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" /><button class="btn tl" id="oSend" data-t="send">Wyślij</button></div><label class="chk"><input type="checkbox" id="oChk" /><span data-t="optIn">Mam co najmniej 16 lat (18 w Indiach) i chcę pokazać nick, punkty i falę w rankingu online</span></label><p class="fine"><span data-t="optFine">Nick, punkty i fala będą publiczne. Nie używaj imienia i nazwiska ani e-maila.</span> <a class="privl" data-t="privacy" href="/ufobang/personvern/">Prywatność</a></p><div id="oLbRow"><p class="lbmsg" id="oMsg" role="status" aria-live="polite"></p><button type="button" id="oLbOpen" data-t="lbSee">Zobacz ranking</button></div></div>
   <button class="btn main" id="oAgain" data-t="again">Zagraj ponownie</button>
+  <a class="homelink" id="oHome" href="https://stop60.no/"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20720%20720%22%20role%3D%22img%22%20aria-label%3D%22Stop60%20%E2%80%94%20STOP60.no%22%3E%3Ctitle%3EStop60%20%E2%80%94%20STOP60.no%20%28stop%2C%20IBM%20Plex%20Sans%20Bold%29%3C/title%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22350%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22360%22%20cy%3D%22360%22%20r%3D%22302%22%20fill%3D%22%23e11d2a%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M181.97999999999996%20350.0Q164.49999999999997%20350.0%20152.53999999999996%20344.365Q140.57999999999998%20338.73%20131.14999999999998%20328.38L151.15999999999997%20308.14Q157.59999999999997%20315.27%20165.41999999999996%20319.40999999999997Q173.23999999999998%20323.55%20183.12999999999997%20323.55Q193.24999999999997%20323.55%20197.15999999999997%20320.44500000000005Q201.07%20317.34000000000003%20201.07%20312.05Q201.07%20307.45%20198.195%20305.15Q195.32%20302.85%20188.87999999999997%20301.93L175.76999999999998%20300.32Q162.2%20298.48%20153.11499999999998%20293.88Q144.02999999999997%20289.28000000000003%20139.54499999999996%20281.57500000000005Q135.05999999999997%20273.87%20135.05999999999997%20263.06Q135.05999999999997%20245.57999999999998%20147.70999999999998%20234.655Q160.35999999999999%20223.73000000000002%20181.97999999999996%20223.73000000000002Q194.63%20223.73000000000002%20203.36999999999998%20225.91500000000002Q212.10999999999996%20228.10000000000002%20218.66499999999996%20232.35500000000002Q225.21999999999997%20236.61%20231.2%20242.59L211.64999999999998%20262.6Q205.89999999999998%20256.85%20198.65499999999997%20253.51500000000001Q191.40999999999997%20250.18%20183.82%20250.18Q175.30999999999997%20250.18%20171.515%20252.94Q167.71999999999997%20255.7%20167.71999999999997%20260.3Q167.71999999999997%20265.13%20170.36499999999998%20267.775Q173.01%20270.42%20180.36999999999998%20271.57L193.93999999999997%20273.41Q213.71999999999997%20275.94%20223.72499999999997%20285.025Q233.72999999999996%20294.11%20233.72999999999996%20309.75Q233.72999999999996%20321.25%20227.28999999999996%20330.45000000000005Q220.84999999999997%20339.65000000000003%20209.23499999999996%20344.82500000000005Q197.61999999999998%20350.0%20181.97999999999996%20350.0Z%20M319.52%20347.24H299.28Q281.79999999999995%20347.24%20272.59999999999997%20338.27Q263.4%20329.3%20263.4%20312.05V252.94H246.37999999999997V226.49H254.89Q261.78999999999996%20226.49%20264.31999999999994%20223.155Q266.84999999999997%20219.82%20266.84999999999997%20213.61V193.83H297.44V226.49H321.36V252.94H297.44V320.79H319.52Z%20M394.03999999999996%20350.0Q376.3299999999999%20350.0%20363.67999999999995%20342.295Q351.03%20334.59000000000003%20344.24499999999995%20320.33000000000004Q337.4599999999999%20306.07%20337.4599999999999%20286.75Q337.4599999999999%20267.2%20344.24499999999995%20253.17Q351.03%20239.14%20363.67999999999995%20231.435Q376.3299999999999%20223.73000000000002%20394.03999999999996%20223.73000000000002Q411.74999999999994%20223.73000000000002%20424.4%20231.435Q437.04999999999995%20239.14%20443.8349999999999%20253.17Q450.61999999999995%20267.2%20450.61999999999995%20286.75Q450.61999999999995%20306.07%20443.8349999999999%20320.33000000000004Q437.04999999999995%20334.59000000000003%20424.4%20342.295Q411.74999999999994%20350.0%20394.03999999999996%20350.0ZM394.03999999999996%20323.09000000000003Q404.15999999999997%20323.09000000000003%20409.67999999999995%20316.765Q415.19999999999993%20310.44%20415.19999999999993%20299.17V274.56Q415.19999999999993%20263.06%20409.67999999999995%20256.85Q404.15999999999997%20250.64%20394.03999999999996%20250.64Q384.15%20250.64%20378.515%20256.85Q372.87999999999994%20263.06%20372.87999999999994%20274.56V299.17Q372.87999999999994%20310.44%20378.515%20316.765Q384.15%20323.09000000000003%20394.03999999999996%20323.09000000000003Z%20M474.77%20393.24V226.49H508.81V246.73000000000002H509.96Q512.49%20236.61%20521.575%20230.17000000000002Q530.66%20223.73000000000002%20542.39%20223.73000000000002Q557.8%20223.73000000000002%20568.035%20230.97500000000002Q578.27%20238.22%20583.56%20252.25Q588.85%20266.28%20588.85%20286.75Q588.85%20307.22%20583.56%20321.365Q578.27%20335.51%20568.035%20342.755Q557.8%20350.0%20542.39%20350.0Q530.66%20350.0%20521.575%20343.445Q512.49%20336.89%20509.96%20327.0H508.81V393.24ZM531.12%20322.40000000000003Q540.78%20322.40000000000003%20547.105%20315.5Q553.43%20308.6%20553.43%20297.33V276.4Q553.43%20264.9%20547.105%20258.115Q540.78%20251.32999999999998%20531.12%20251.32999999999998Q524.68%20251.32999999999998%20519.6199999999999%20253.39999999999998Q514.56%20255.47%20511.68499999999995%20259.495Q508.81%20263.52%20508.81%20269.04V304.69Q508.81%20310.21000000000004%20511.68499999999995%20314.235Q514.56%20318.26%20519.6199999999999%20320.33000000000004Q524.68%20322.40000000000003%20531.12%20322.40000000000003Z%22/%3E%3Cg%20transform%3D%22translate%28-85.077%2C0%29%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M348.6%20414.9H310.2V413.3Q310.2%20405%20305%20399.5Q299.8%20394%20289.9%20394Q279.8%20394%20274.1%20401Q268.3%20408%20268.3%20419.8V432.3Q274.6%20426.7%20283.2%20423.9Q291.9%20421.1%20299.6%20421.1Q314.5%20421.1%20326.5%20426.4Q338.4%20431.6%20345.3%20441.8Q352.2%20452%20352.2%20466.4Q352.2%20490.9%20335.3%20504.5Q318.4%20518%20289.3%20518Q256.7%20518%20240.9%20500.3Q225%20482.5%20225%20445.2Q225%20402.8%20240.6%20383.9Q256.3%20365%20289.3%20365Q316.2%20365%20332.4%20378Q348.6%20391%20348.6%20414.9ZM268.3%20467.9Q268.3%20478%20273.7%20483.5Q279.1%20489%20289.3%20489Q299.6%20489%20305.1%20483.7Q310.6%20478.5%20310.6%20468.4Q310.6%20458.3%20305.1%20452.6Q299.6%20446.9%20289.5%20446.9Q279.3%20446.9%20273.8%20452.4Q268.3%20457.8%20268.3%20467.9ZM495%20441.5Q495%20478.7%20480.9%20498.3Q466.7%20518%20432%20518Q397.1%20518%20383%20498.3Q368.8%20478.7%20368.8%20441.5Q368.8%20404.3%20383%20384.7Q397.1%20365%20432%20365Q466.7%20365%20480.9%20384.7Q495%20404.3%20495%20441.5ZM411.3%20430.8V452Q411.3%20471.8%20416.1%20480.4Q420.8%20489%20432%20489Q443.2%20489%20447.8%20480.4Q452.3%20471.8%20452.3%20452V430.8Q452.3%20411%20447.8%20402.5Q443.2%20394%20432%20394Q420.8%20394%20416.1%20402.6Q411.3%20411.2%20411.3%20430.8Z%22/%3E%3C/g%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22nonzero%22%20d%3D%22M415.923%2C504.827a11.723%2C11.723%200%201%200%2023.447%2C0a11.723%2C11.723%200%201%200%20-23.447%2C0z%20M445.16987500000005%20516.55V432.73999999999995H472.35012500000005V441.15Q477.68612500000006%20436.51%20483.4390000000001%20433.9Q489.19187500000004%20431.28999999999996%20495.52837500000004%20431.28999999999996Q501.531375%20431.28999999999996%20505.45000000000005%20433.8275Q509.368625%20436.36499999999995%20511.36962500000004%20440.78749999999997Q513.370625%20445.21%20513.370625%20450.86499999999995V516.55H486.35712500000005V454.19999999999993Q486.35712500000005%20451.155%20485.18987500000003%20449.55999999999995Q484.022625%20447.965%20480.854375%20447.965Q479.18687500000004%20447.965%20476.93575000000004%20448.76249999999993Q474.68462500000004%20449.55999999999995%20472.35012500000005%20451.01V516.55Z%20M558.2263750000001%20518.0Q547.8878750000001%20518.0%20540.3007500000001%20514.9549999999999Q532.7136250000001%20511.90999999999997%20528.6282500000001%20505.81999999999994Q524.5428750000001%20499.72999999999996%20524.5428750000001%20490.59499999999997V458.69499999999994Q524.5428750000001%20449.55999999999995%20528.6282500000001%20443.46999999999997Q532.7136250000001%20437.38%20540.3007500000001%20434.335Q547.8878750000001%20431.28999999999996%20558.2263750000001%20431.28999999999996Q568.5648750000001%20431.28999999999996%20576.152%20434.335Q583.7391250000001%20437.38%20587.9078750000001%20443.46999999999997Q592.0766250000001%20449.55999999999995%20592.0766250000001%20458.69499999999994V490.59499999999997Q592.0766250000001%20499.72999999999996%20587.9078750000001%20505.81999999999994Q583.7391250000001%20511.90999999999997%20576.152%20514.9549999999999Q568.5648750000001%20518.0%20558.2263750000001%20518.0ZM558.393125%20502.34Q561.0611250000001%20502.34%20562.5618750000001%20501.10749999999996Q564.0626250000001%20499.87499999999994%20564.6462500000001%20497.62749999999994Q565.2298750000001%20495.37999999999994%20565.2298750000001%20492.18999999999994V457.09999999999997Q565.2298750000001%20453.90999999999997%20564.6462500000001%20451.66249999999997Q564.0626250000001%20449.41499999999996%20562.5618750000001%20448.18249999999995Q561.0611250000001%20446.94999999999993%20558.393125%20446.94999999999993Q555.7251250000002%20446.94999999999993%20554.2243750000001%20448.18249999999995Q552.7236250000001%20449.41499999999996%20552.0566250000002%20451.66249999999997Q551.3896250000001%20453.90999999999997%20551.3896250000001%20457.09999999999997V492.18999999999994Q551.3896250000001%20495.37999999999994%20552.0566250000002%20497.62749999999994Q552.7236250000001%20499.87499999999994%20554.2243750000001%20501.10749999999996Q555.7251250000002%20502.34%20558.393125%20502.34Z%22/%3E%3C/svg%3E%0A" alt="" width="32" height="32" /><span>stop60.no</span></a>
   <button class="btn" id="oScoreShare" data-t="shareScore">Udostępnij wynik</button>
   <div id="overShare"><button type="button" class="qrfig" id="oQr"><span class="qrsvg" id="oQrSvg"></span></button><div class="col"><small data-t="qrShare">Zeskanuj i zagraj – podaj dalej</small><button class="btn tl" id="oShare"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="share">Udostępnij grę</span></button><button class="btn" id="oMenu" data-t="toMenu">Menu</button></div></div>
 </div></div>
@@ -654,15 +698,7 @@ function santaHat(c, x, y, w, tilt) { // base centre x,y, base width w
   c.restore();
 }
 function mantaHat(c, x0, y0, w, h) { santaHat(c, x0 + w * 0.53, y0 + h * 0.14, w * 0.36, 0.22); } // sits on the yellow dome
-if (XMAS_HAT) (function () { // menu art: same Red Manta, with the hat
-  var im = new Image(); im.onload = function () {
-    var top = Math.round(im.width * 0.17), c = document.createElement('canvas'); c.width = im.width; c.height = im.height + top;
-    var x = c.getContext('2d'); x.drawImage(im, 0, top); mantaHat(x, 0, top, im.width, im.height);
-    var url = c.toDataURL('image/png');
-    document.querySelectorAll('.hart img[data-img="manta_lg"]').forEach(function (el) { el.src = url; el.style.marginTop = (-42 * top / im.width) + 'px'; });
-    IMG_HAT = url;
-  }; im.src = IMG.manta_lg;
-})();
+if (XMAS_HAT) { /* hat is painted onto the pixel manta in prerender / paintMenuArt */ }
 var IMG_HAT = null;
 var $ = function (id) { return document.getElementById(id); };
 var LANGS = ['no', 'pl', 'en'], LANG_NAME = { no: 'Norsk', pl: 'Polski', en: 'English' };
@@ -782,14 +818,14 @@ var RR_TXT = { no: 'Alle rettigheter forbeholdt', pl: 'Wszelkie prawa zastrzeżo
 function applyLang() { document.querySelectorAll('.rrT').forEach(function (e) { e.textContent = RR_TXT[prefs.lang] || RR_TXT.no; });
   document.documentElement.lang = prefs.lang === 'no' ? 'nb' : prefs.lang;
   document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
-  document.querySelectorAll('img[data-img]').forEach(function (el) { if (!el.src) el.src = IMG[el.getAttribute('data-img')]; });
+  document.querySelectorAll('img[data-img]').forEach(function (el) { var k = el.getAttribute('data-img'); if (!el.src) el.src = PIX[k] || IMG[k]; });
   $('muteBtn').setAttribute('aria-label', t('sndLbl')); $('pauseBtn').setAttribute('aria-label', t('pauseLbl')); $('menuBtn').setAttribute('aria-label', t('toMenu'));
   $('langBtn').textContent = prefs.lang.toUpperCase(); $('langBtn').setAttribute('aria-label', 'Language / Språk / Język: ' + LANG_NAME[prefs.lang]);
   $('bName').textContent = t('name');  $('cv').setAttribute('aria-label', t('fieldLbl')); $('cFire').setAttribute('aria-label', t('fire'));
   $('kbd').innerHTML = t('kbd');
   $('mPts').innerHTML = PTS[prefs.lang].map(function (p, i) { return '<li><span class="n">' + (i + 1) + '</span><span><b>' + p[0] + '</b>' + p[1] + '</span></li>'; }).join('');
   $('mTbl').innerHTML = [['blink', 'Blink', '30'], ['brumm', 'Brumm', '20'], ['gloppo', 'Gloppo', '10'], ['manta', '?', '100–500']].map(function (c) {
-    return '<div class="' + (c[0] === 'manta' ? 'my' : '') + '"><img src="' + IMG[c[0] + '_lg'] + '" alt="" /><b>' + c[2] + '</b><small>' + (c[0] === 'manta' ? t('mantaShort') : c[1]) + '</small></div>'; }).join('');
+    return '<div class="' + (c[0] === 'manta' ? 'my' : '') + '"><img src="' + (PIX[c[0] + '_lg'] || IMG[c[0] + '_lg']) + '" alt="" /><b>' + c[2] + '</b><small>' + (c[0] === 'manta' ? t('mantaShort') : c[1]) + '</small></div>'; }).join('');
   document.title = LAUNCH ? TITLES[prefs.lang] : t('name') + ' — ' + { no: 'testversjon', pl: 'wersja testowa', en: 'test version' }[prefs.lang];
   var privHref = gameBase() + { no: 'personvern/', pl: 'prywatnosc/', en: 'en/privacy/' }[prefs.lang], privOn = LAUNCH;
   $('fPrivW').hidden = !privOn; $('fPriv').href = privHref;
@@ -832,23 +868,127 @@ var cv = $('cv'), ctx = cv.getContext('2d'), K = 1, DPR = 1, cssW = 240, cssH = 
 var LW = SK.W, LH = SK.H, GROUND = 306;
 var SPR = {}, IMGS = {}, imgsReady = 0;
 var ART = { blink: { w: 13, glow: [0, -1.2, 3.4, '45,240,230'] }, brumm: { w: 13.6, glow: [0, -1.4, 3.6, '255,214,60'] }, gloppo: { w: 14.2 }, manta: { w: 27 }, cannon: { h: 30 } };
-['blink', 'brumm', 'gloppo', 'manta', 'cannon'].forEach(function (n) { var im = new Image(); im.onload = function () { imgsReady++; if (imgsReady === 5) { prerender(); draw(); } }; im.src = IMG[n]; IMGS[n] = im; });
 function mkCanvas(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
-function spriteSize(n) { var im = IMGS[n], a = ART[n]; return a.w ? { w: a.w, h: a.w * im.height / im.width } : { w: a.h * im.width / im.height, h: a.h }; }
+function spriteSize(n) { var m = PIXMAP[n], a = ART[n], mw = m[0].length, mh = m.length; if (n === 'cannon') return { w: a.h * mw / mh, h: a.h }; var w = a.w || 14; return { w: w, h: w * mh / mw }; }
+
+/* pixel/modern hybrid sprites: crisp maps, dark outline, nearest-neighbour scale */
+var PIXMAP = {
+  blink: [
+    ".....TTTT.....",
+    "....TccccT....",
+    "...TcwwwwcT...",
+    "..TcwwWWwwcT..",
+    ".TccccccccccT.",
+    "TccCCccccCCccT",
+    ".TcTccccccTcT.",
+    "..T..T..T..T..",
+    "...T......T..."
+  ],
+  brumm: [
+    ".T..........T.",
+    "TT..........TT",
+    "TyT........TyT",
+    ".TyyyyyyyyyyT.",
+    "TyyYYYYYYYYyyT",
+    "TyYwwYYYYwwYyT",
+    "TyyYYYYYYYYyyT",
+    ".TyyyyyyyyyyT.",
+    "..TyyTyyTyyT..",
+    "...TT.TT.TT..."
+  ],
+  gloppo: [
+    "..T......T....",
+    ".TgT....TgT...",
+    "TgggT..TgggT..",
+    "TggggggggggT..",
+    "TggwggggwggT..",
+    "TggggggggggT..",
+    ".TggGGGGGGgT..",
+    "..TgggggggT...",
+    ".TgT.TT.TgT...",
+    "..T......T...."
+  ],
+  manta: [
+    "TT..............TT",
+    "TrrT..........TrrT",
+    "TrrrTT......TTrrrT",
+    ".TrrrryyyyyyrrrrT.",
+    "..TrrryYYYYyrrrT..",
+    "...TrrrwwwwrrrT...",
+    "....TTrrTTrrTT....",
+    ".....TT....TT....."
+  ],
+  cannon: [
+    ".......TT.......",
+    "......TccT......",
+    "......TccT......",
+    ".....TccccT.....",
+    "....TccwwccT....",
+    "...TccCCCCccT...",
+    "..TccccccccccT..",
+    ".TccTccccccTccT.",
+    "TccccccccccccccT",
+    "TTTTTTTTTTTTTTTT"
+  ]
+};
+var PIXPAL = {
+  blink: { T:'#08343a', c:'#2dd4bf', C:'#0f766e', w:'#ccfbf1', W:'#ffffff' },
+  brumm: { T:'#4a2208', y:'#fb923c', Y:'#c2410c', w:'#fde68a', W:'#fff7d6' },
+  gloppo:{ T:'#1a3a08', g:'#a3e635', G:'#4d7c0f', w:'#ecfccb' },
+  manta: { T:'#4a0b12', r:'#e11d2a', y:'#fbbf24', Y:'#f59e0b', w:'#fff7d6' },
+  cannon:{ T:'#1c1917', c:'#e7e5e4', C:'#2dd4bf', w:'#ffffff' }
+};
+var PIX = {};
+function pixCanvas(name, scale) {
+  var rows = PIXMAP[name], pal = PIXPAL[name], h = rows.length, w = rows[0].length, pad = 2;
+  var c = mkCanvas((w + pad * 2) * scale, (h + pad * 2) * scale), x = c.getContext('2d');
+  x.imageSmoothingEnabled = false;
+  function on(px, py) { return py >= 0 && px >= 0 && py < h && px < w && rows[py].charAt(px) !== '.'; }
+  x.fillStyle = '#070605';
+  for (var py = 0; py < h; py++) for (var px = 0; px < w; px++) if (on(px, py)) {
+    for (var oy = -1; oy <= 1; oy++) for (var ox = -1; ox <= 1; ox++) if (!on(px + ox, py + oy))
+      x.fillRect((px + ox + pad) * scale, (py + oy + pad) * scale, scale, scale);
+  }
+  for (py = 0; py < h; py++) for (px = 0; px < w; px++) {
+    var ch = rows[py].charAt(px); if (ch === '.' || !pal[ch]) continue;
+    x.fillStyle = pal[ch]; x.fillRect((px + pad) * scale, (py + pad) * scale, scale, scale);
+  }
+  return { c: c, w: w, h: h, pad: pad, scale: scale };
+}
+function paintMenuArt() {
+  if (!SPR.blink) return;
+  ['blink', 'brumm', 'gloppo', 'manta', 'cannon'].forEach(function (n) {
+    PIX[n] = SPR[n].c.toDataURL('image/png');
+    PIX[n + '_lg'] = PIX[n];
+  });
+  if (XMAS_HAT && SPR.manta) {
+    var s = SPR.manta, top = Math.round(s.c.width * 0.18), c = mkCanvas(s.c.width, s.c.height + top), x = c.getContext('2d');
+    x.imageSmoothingEnabled = false; x.drawImage(s.c, 0, top); mantaHat(x, s.pad * (s.c.width / (s.w + s.pad * 2)), top, s.c.width * s.w / (s.w + s.pad * 2), s.c.height * s.h / (s.h + s.pad * 2));
+    PIX.manta_lg = PIX.manta = c.toDataURL('image/png');
+  }
+  document.querySelectorAll('img[data-img]').forEach(function (el) {
+    var k = el.getAttribute('data-img'); if (PIX[k]) el.src = PIX[k];
+  });
+  if ($('mTbl') && $('mTbl').children.length) {
+    var imgs = $('mTbl').querySelectorAll('img');
+    ['blink', 'brumm', 'gloppo', 'manta'].forEach(function (n, i) { if (imgs[i] && PIX[n + '_lg']) imgs[i].src = PIX[n + '_lg']; });
+  }
+}
 // one-time render of every sprite at the exact device size, with a soft contact shadow (light from the upper left, like the renders)
 function prerender() {
-  if (imgsReady < 5) return;
+  imgsReady = 5;
+  var scale = Math.max(2, Math.round(K));
   ['blink', 'brumm', 'gloppo', 'manta', 'cannon'].forEach(function (n) {
-    var sz = spriteSize(n), pad = (n === 'manta' && XMAS_HAT) ? 12 : 3, c = mkCanvas((sz.w + pad * 2) * K, (sz.h + pad * 2) * K), x = c.getContext('2d');
-    x.imageSmoothingQuality = 'high';
-    // downscale in halving steps for a crisp result
-    var src = IMGS[n], sw = src.width, sh = src.height, tw = sz.w * K, th = sz.h * K, tmp = src;
-    while (sw / 2 > tw * 1.4) { var t2 = mkCanvas(sw / 2, sh / 2), tx = t2.getContext('2d'); tx.imageSmoothingQuality = 'high'; tx.drawImage(tmp, 0, 0, t2.width, t2.height); tmp = t2; sw = t2.width; sh = t2.height; }
-    x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 1.6 * K; x.shadowOffsetX = 0.7 * K; x.shadowOffsetY = 1.1 * K;
-    x.drawImage(tmp, pad * K, pad * K, tw, th); x.restore();
-    if (n === 'manta' && XMAS_HAT) mantaHat(x, pad * K, pad * K, tw, th);
-    SPR[n] = { c: c, w: sz.w, h: sz.h, pad: pad };
+    var pix = pixCanvas(n, scale), pad = pix.pad * pix.scale / K;
+    SPR[n] = { c: pix.c, w: pix.w * pix.scale / K, h: pix.h * pix.scale / K, pad: pad };
+    if (n === 'manta' && XMAS_HAT) {
+      var top = Math.round(pix.c.width * 0.2), c = mkCanvas(pix.c.width, pix.c.height + top), x = c.getContext('2d');
+      x.imageSmoothingEnabled = false; x.drawImage(pix.c, 0, top);
+      mantaHat(x, pix.pad * scale, top + pix.pad * scale, pix.w * scale, pix.h * scale);
+      SPR[n] = { c: c, w: pix.w * pix.scale / K, h: (pix.h * pix.scale + top) / K, pad: pad };
+    }
   });
+  paintMenuArt();
   SPR.glowT = glowSprite('45,240,230'); SPR.glowY = glowSprite('255,214,60'); SPR.glowR = glowSprite('255,80,90'); SPR.glowW = glowSprite('255,244,214'); SPR.glowL = glowSprite('163,255,90');
   SPR.laser = beam(1.6, 8, '#ffffff', 'rgba(60,240,220,1)'); SPR.zig = zigSprite(); SPR.plunge = orb('190,255,90'); SPR.fast = beam(1.4, 7, '#fff3f3', 'rgba(255,60,70,1)');
   SPR.ground = groundSprite(); SPR.life = lifeSprite();
@@ -868,7 +1008,7 @@ function zigSprite() { var fr = []; for (var f = 0; f < 2; f++) { var w = 4, h =
 function groundSprite() { var c = mkCanvas(LW * K, 6 * K), x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, LW * K, 0);
   gr.addColorStop(0, 'rgba(45,212,191,0)'); gr.addColorStop(.15, 'rgba(45,212,191,.9)'); gr.addColorStop(.85, 'rgba(45,212,191,.9)'); gr.addColorStop(1, 'rgba(45,212,191,0)');
   x.shadowColor = 'rgba(45,212,191,1)'; x.shadowBlur = 3 * K; x.fillStyle = gr; x.fillRect(0, 2.6 * K, c.width, .8 * K); return c; }
-function lifeSprite() { var s = SPR.cannon, h = 12, w = h * s.w / s.h, c = mkCanvas(w * K + 2, h * K + 2), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(s.c, s.pad * K, s.pad * K, s.w * K, s.h * K, 1, 1, w * K, h * K); return { c: c, w: w, h: h }; }
+function lifeSprite() { var s = SPR.cannon, h = 14, w = h * s.w / s.h, c = mkCanvas(w * K + 2, h * K + 2), x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(s.c, 0, 0, s.c.width, s.c.height, 1, 1, w * K, h * K); return { c: c, w: w, h: h }; }
 function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
 
 /* ---------------- shields: per-pixel lit render of the erosion bitmap (rebuilt only when it changes) ---------------- */
@@ -891,7 +1031,7 @@ function bunkerCanvas(i, b) {
     var lam = Math.max(0, -nx * .55 - ny * .62 + nz * .56), spec = Math.pow(Math.max(0, -nx * .3 - ny * .45 + nz * .84), 18);
     var dd = D[o], rim = dd <= 1.01 ? 1 : 0, hgt = Math.min(1, dd / CAP), v = 1 - y / h * .35;
     var hex = (((xx + ((y / 6) | 0) % 2 * 3) % 6 === 0) || y % 6 === 0) && dd > 3 ? 1 : 0;
-    var r = (18 + 40 * lam) * v + 210 * spec + rim * 70 + hex * 10, gg = (90 + 150 * lam) * v + 230 * spec + rim * 90 + hex * 26, bb = (52 + 60 * lam) * v + 200 * spec + rim * 70 + hex * 18;
+    var r = (28 + 36 * lam) * v + 190 * spec + rim * 110 + hex * 8, gg = (150 + 100 * lam) * v + 250 * spec + rim * 130 + hex * 18, bb = (70 + 70 * lam) * v + 210 * spec + rim * 90 + hex * 10;
     r *= .78 + .22 * hgt; bb *= .8 + .2 * hgt;
     var p = o * 4; d[p] = r > 255 ? 255 : r; d[p + 1] = gg > 255 ? 255 : gg; d[p + 2] = bb > 255 ? 255 : bb; d[p + 3] = 255;
   }
@@ -912,6 +1052,9 @@ function ring(x, y, r, col, t) { RINGS.push({ x: x, y: y, r: r, c: col, t: 0, m:
 function pop(x, y, txt, col, big) { POPS.push({ x: x, y: y, s: txt, c: col, t: 0, b: big ? 1 : 0 }); if (POPS.length > 16) POPS.shift(); }
 var STARS = []; for (var si = 0; si < 46; si++) STARS.push({ x: Math.random() * LW, y: Math.random() * 230, p: Math.random() * 6.28, s: .35 + Math.random() * .6 });
 var muzzle = 0, marchBounce = 0, playerBlink = 0, deadAt = null, mysteryPhase = 0;
+var bunkerFlash = [0, 0, 0, 0];
+function flashBunker(x) { if (!g) return; var best = 0, bd = 1e9; for (var i = 0; i < g.bunkers.length; i++) { var cx = g.bunkers[i].x + g.bunkers[i].w / SK.SUB / 2, d = Math.abs(cx - x); if (d < bd) { bd = d; best = i; } } bunkerFlash[best] = 1; }
+function pulseScore() { var el = $('hScore'); if (!el) return; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
 
 /* ---------------- audio: everything synthesised with Web Audio (own sounds, no samples) ---------------- */
 var AC = null, master = null, noiseBuf = null, ufoNodes = null;
@@ -977,30 +1120,32 @@ function draw(now) {
   ctx.fillStyle = '#fff';
   for (var i = 0; i < STARS.length; i++) { var s = STARS[i]; ctx.globalAlpha = .25 + .55 * (.5 + .5 * Math.sin(tt * 1.7 + s.p)) * s.s; ctx.fillRect(s.x * K, s.y * K, s.s * .8 * K, s.s * .8 * K); }
   ctx.globalAlpha = 1;
+  ctx.fillStyle = 'rgba(48,22,8,.10)'; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.drawImage(SPR.ground, 0, (GROUND - 3) * K, LW * K, 6 * K);
   if (!g) { drawAttract(tt); return; }
   // shields
   ctx.imageSmoothingEnabled = false;
   for (i = 0; i < g.bunkers.length; i++) { var b = g.bunkers[i], bc = bunkerCanvas(i, b); ctx.drawImage(bc.c, b.x * K, b.y * K, (b.w / SK.SUB) * K, (b.h / SK.SUB) * K); }
   ctx.imageSmoothingEnabled = true; ctx.globalCompositeOperation = 'lighter';
-  for (i = 0; i < g.bunkers.length; i++) { b = g.bunkers[i]; var gl = bunkerCache[i].gl; ctx.globalAlpha = .5; ctx.drawImage(gl, (b.x - 2.2) * K, (b.y - 2.2) * K, (b.w / SK.SUB + 4.4) * K, (b.h / SK.SUB + 4.4) * K); }
+  for (i = 0; i < g.bunkers.length; i++) { b = g.bunkers[i]; var gl = bunkerCache[i].gl; ctx.globalAlpha = .72; ctx.drawImage(gl, (b.x - 2.6) * K, (b.y - 2.6) * K, (b.w / SK.SUB + 5.2) * K, (b.h / SK.SUB + 5.2) * K); if (bunkerFlash[i] > 0) { glow(SPR.glowW, b.x + b.w / SK.SUB / 2, b.y + 6, 11, bunkerFlash[i]); } }
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   // aliens
   var bounce = marchBounce > 0 ? Math.sin(marchBounce / .14 * Math.PI) * .7 : 0;
   for (i = 0; i < g.aliens.length; i++) { var a = g.aliens[i]; if (!a.alive) continue; var p = SK.alienPos(g, a), ty = SK.TYPES[a.r].id, sp = SPR[ty];
     var f = g.frame, sx = f ? 1.06 : 1, sy = f ? .93 : 1, rot = (f ? 1 : -1) * ((a.c + a.r) % 2 ? .05 : -.05);
-    drawSprite(sp, p.x, p.y - bounce + (f ? sp.h * .035 : 0), sx, sy, rot); }
+    ctx.imageSmoothingEnabled = false; drawSprite(sp, p.x, p.y - bounce + (f ? sp.h * .035 : 0), sx, sy, rot); ctx.imageSmoothingEnabled = true; }
   ctx.globalCompositeOperation = 'lighter';
   for (i = 0; i < g.aliens.length; i++) { a = g.aliens[i]; if (!a.alive || a.r > 2) continue; p = SK.alienPos(g, a);
     if (a.r === 0) glow(SPR.glowT, p.x, p.y - .6 - bounce, 4.2, .55 + .25 * Math.sin(tt * 5 + a.c)); else glow(SPR.glowY, p.x, p.y - 1.2 - bounce, 4, .28 + .12 * Math.sin(tt * 4 + a.c)); }
   ctx.globalCompositeOperation = 'source-over';
   // mystery ship
-  if (g.mystery) { var my = g.mystery, yy = SK.CFG.mysteryY + Math.sin(tt * 3) * .8; ctx.globalCompositeOperation = 'lighter'; glow(SPR.glowR, my.x - my.d * 11, yy + 2, 6, .7); glow(SPR.glowY, my.x, yy - 2.5, 7, .3 + .2 * Math.sin(tt * 9)); ctx.globalCompositeOperation = 'source-over';
-    drawSprite(SPR.manta, my.x, yy, 1, 1, my.d * .06 + Math.sin(tt * 2.2) * .04); }
+  if (g.mystery) { var my = g.mystery, yy = SK.CFG.mysteryY + Math.sin(tt * 3) * .8; ctx.globalCompositeOperation = 'lighter'; glow(SPR.glowR, my.x, yy, 14, .85); glow(SPR.glowY, my.x, yy - 2.5, 9, .45 + .25 * Math.sin(tt * 9)); ctx.globalCompositeOperation = 'source-over';
+    ctx.imageSmoothingEnabled = false; drawSprite(SPR.manta, my.x, yy, 1, 1, my.d * .06 + Math.sin(tt * 2.2) * .04); ctx.imageSmoothingEnabled = true;
+    ctx.save(); ctx.translate(my.x * K, (yy - 11) * K); ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#fff7d6'; ctx.lineWidth = 1.2 * K; ctx.beginPath(); for (var si2 = 0; si2 < 5; si2++) { var ang = -Math.PI / 2 + si2 * 2 * Math.PI / 5, ang2 = ang + Math.PI / 5; ctx.lineTo(Math.cos(ang) * 4.2 * K, Math.sin(ang) * 4.2 * K); ctx.lineTo(Math.cos(ang2) * 1.8 * K, Math.sin(ang2) * 1.8 * K); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
   // player
   if (g.state !== 'dead' && g.state !== 'over' && !(playerBlink > 0 && Math.floor(playerBlink * 12) % 2)) {
     var py = SK.CFG.playerY - 4.5; ctx.globalCompositeOperation = 'lighter'; glow(SPR.glowT, g.px, py + 14, 8, .5 + .2 * Math.sin(tt * 14)); if (muzzle > 0) glow(SPR.glowW, g.px, py - 15, 5 * muzzle / .08, 1); ctx.globalCompositeOperation = 'source-over';
-    drawSprite(SPR.cannon, g.px, py, 1, 1, 0); }
+    ctx.imageSmoothingEnabled = false; drawSprite(SPR.cannon, g.px, py, 1, 1, 0); ctx.imageSmoothingEnabled = true; }
   // projectiles
   ctx.globalCompositeOperation = 'lighter';
   if (g.shot) { var L = SPR.laser; ctx.drawImage(L.c, (g.shot.x - L.w / 2 - L.p) * K, (g.shot.y - L.h - L.p + 1) * K, (L.w + L.p * 2) * K, (L.h + L.p * 2) * K); }
@@ -1015,8 +1160,8 @@ function draw(now) {
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   // score pop-ups
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (i = 0; i < POPS.length; i++) { var o = POPS[i]; if (o.t > 1) continue; ctx.globalAlpha = o.t < .7 ? 1 : 1 - (o.t - .7) / .3; ctx.font = '600 ' + ((o.b ? 11 : 7) * K) + 'px Oswald, "Arial Narrow", sans-serif';
-    ctx.lineWidth = 2.2 * K; ctx.strokeStyle = 'rgba(0,0,0,.65)'; ctx.strokeText(o.s, o.x * K, (o.y - o.t * 10) * K); ctx.fillStyle = o.c; ctx.fillText(o.s, o.x * K, (o.y - o.t * 10) * K); }
+  for (i = 0; i < POPS.length; i++) { var o = POPS[i]; if (o.t > 1) continue; var scp = o.t < .16 ? 1.45 - o.t * 2.2 : 1; ctx.save(); ctx.translate(o.x * K, (o.y - o.t * 12) * K); ctx.scale(scp, scp); ctx.globalAlpha = o.t < .7 ? 1 : 1 - (o.t - .7) / .3; ctx.font = '700 ' + ((o.b ? 13 : 8) * K) + 'px Oswald, "Arial Narrow", sans-serif';
+    ctx.lineWidth = 2.6 * K; ctx.strokeStyle = 'rgba(0,0,0,.72)'; ctx.strokeText(o.s, 0, 0); ctx.fillStyle = o.c; ctx.fillText(o.s, 0, 0); ctx.restore(); }
   ctx.globalAlpha = 1;
   // lives (bottom left) + flash
   for (i = 0; i < Math.min(g.lives - (g.state === 'dead' ? 0 : 1), 6); i++) ctx.drawImage(SPR.life.c, (4 + i * (SPR.life.w + 2)) * K, (GROUND + 4) * K, SPR.life.w * K, SPR.life.h * K);
@@ -1025,9 +1170,9 @@ function draw(now) {
 function drawAttract(tt) { // backdrop behind the start screen: a slowly swaying formation + shields + cannon
   var d = drawAttract.g || (drawAttract.g = SK.create({ seed: 7 })), fx0 = d.fx; d.frame = Math.floor(tt * 1.6) % 2; d.fx = fx0 + Math.sin(tt * .5) * 18;
   ctx.imageSmoothingEnabled = false;
-  d.bunkers.forEach(function (b, i) { var bc = bunkerCanvas(i, b); ctx.drawImage(bc.c, b.x * K, b.y * K, (b.w / SK.SUB) * K, (b.h / SK.SUB) * K); }); ctx.imageSmoothingEnabled = true;
+  d.bunkers.forEach(function (b, i) { var bc = bunkerCanvas(i, b); ctx.drawImage(bc.c, b.x * K, b.y * K, (b.w / SK.SUB) * K, (b.h / SK.SUB) * K); });
   d.aliens.forEach(function (a) { var p = SK.alienPos(d, a); drawSprite(SPR[SK.TYPES[a.r].id], p.x, p.y, d.frame ? 1.06 : 1, d.frame ? .93 : 1, 0); });
-  drawSprite(SPR.cannon, LW / 2, SK.CFG.playerY - 4.5, 1, 1, 0); d.fx = fx0;
+  drawSprite(SPR.cannon, LW / 2, SK.CFG.playerY - 4.5, 1, 1, 0); ctx.imageSmoothingEnabled = true; d.fx = fx0;
 }
 
 /* ---------------- game events -> effects + sound ---------------- */
@@ -1035,14 +1180,14 @@ function handle(e) {
   if (window.__evlog) window.__evlog.push({ t: vtime, e: e.t, type: e.type, n: e.n, dir: e.dir, pts: e.pts, x: e.x, sm: g && g.speedMul });
   switch (e.t) {
     case 'shoot': sfx('shoot'); muzzle = .08; spawn(e.x, SK.CFG.playerY - 14, 4, [1, 8], 30, .18, 1, 0, .8, -1.57); break;
-    case 'kill': sfx('kill', e.type); var c = TYPECOL[e.type]; spawn(e.x, e.y, 22, c.concat([8]), 46, .55, 1.6, 20); spawn(e.x, e.y, 8, [8], 18, .25, 2.4, 0); ring(e.x, e.y, 9, PCOL[c[0]]); pop(e.x, e.y - 4, '' + e.pts, PCOL[c[1]]); break;
+    case 'kill': sfx('kill', e.type); var c = TYPECOL[e.type]; spawn(e.x, e.y, 28, c.concat([8]), 52, .6, 1.8, 20); spawn(e.x, e.y, 10, [8], 20, .28, 2.6, 0); ring(e.x, e.y, 11, PCOL[c[0]]); pop(e.x, e.y - 4, '' + e.pts, PCOL[c[1]]); pulseScore(); break;
     case 'march': sfx('march', e.n, g.speedMul); marchBounce = .14; break;
-    case 'bunker': sfx('bunker', e.dir); spawn(e.x, e.y, 7, [4, 5, 9, 8], 26, .35, 1.1, 40, 1.4, e.dir > 0 ? -1.57 : 1.57); break;
+    case 'bunker': sfx('bunker', e.dir); spawn(e.x, e.y, 12, [4, 5, 9, 8, 1], 32, .4, 1.3, 40, 1.4, e.dir > 0 ? -1.57 : 1.57); ring(e.x, e.y, 7, '#86efac', .28); flashBunker(e.x); break;
     case 'cancel': sfx('cancel'); spawn(e.x, e.y, 10, [8, 2, 3], 34, .3, 1.2, 0); ring(e.x, e.y, 5, '#ffd166', .25); break;
     case 'ground': spawn(e.x, GROUND - 1, 5, [10, 2], 18, .3, 1, 30, 1.2, -1.57); break;
     case 'mystery': if (running && !paused) ufoStart(); break;
     case 'mysteryGone': ufoStop(); break;
-    case 'mysteryHit': ufoStop(); sfx('mysteryHit'); spawn(e.x, e.y, 40, [6, 7, 8, 3], 60, .8, 1.8, 15); ring(e.x, e.y, 16, '#ff4d5a', .5); ring(e.x, e.y, 10, '#ffd166', .4); pop(e.x, e.y + 8, '+' + e.pts, '#ffd166', true);  flash = .25; break;
+    case 'mysteryHit': ufoStop(); sfx('mysteryHit'); spawn(e.x, e.y, 52, [6, 7, 8, 3], 68, .9, 2.1, 15); ring(e.x, e.y, 20, '#ff4d5a', .55); ring(e.x, e.y, 12, '#ffd166', .45); pop(e.x, e.y + 8, '+' + e.pts, '#ffd166', true); flash = .32; pulseScore(); break;
     case 'playerHit': ufoStop(); sfx('boom'); shake = 5; flash = .6; spawn(e.x, e.y, 60, [8, 1, 11, 6, 7], 70, 1, 2, 25); ring(e.x, e.y, 22, '#99f6e4', .6); ring(e.x, e.y, 14, '#ff4d5a', .5);  try { navigator.vibrate && navigator.vibrate(120); } catch (x) {} break;
     case 'respawn': playerBlink = 1.2; break;
     case 'life': sfx('life'); toast(t('extraLife')); break;
@@ -1078,6 +1223,7 @@ function fx(dt) {
   for (i = 0; i < RINGS.length; i++) RINGS[i].t += dt; for (i = 0; i < POPS.length; i++) POPS[i].t += dt;
   if (bnLeft > 0) { bnLeft -= dt; if (bnLeft <= 0 && intro <= 0) hideBanner(); } if (toLeft > 0) { toLeft -= dt; if (toLeft <= 0) $('toast').classList.remove('show'); }
   shake = Math.max(0, shake - dt * 14); flash = Math.max(0, flash - dt * 2.2); muzzle = Math.max(0, muzzle - dt); marchBounce = Math.max(0, marchBounce - dt); playerBlink = Math.max(0, playerBlink - dt);
+  for (var bi = 0; bi < 4; bi++) bunkerFlash[bi] = Math.max(0, bunkerFlash[bi] - dt * 3.2);
 }
 function fxActive() { for (var i = 0; i < PN; i += 1) if (P.l[i] > 0) return true; return shake > 0 || flash > 0 || bnLeft > 0 || toLeft > 0; }
 function readInput() {
@@ -1324,7 +1470,7 @@ function confetti() {
 }
 function stopConfetti() { cancelAnimationFrame(cfT); var c = $('confetti'); c.getContext('2d').clearRect(0, 0, c.width, c.height); }
 /* ---------------- online leaderboard (opt-in) ----------------
-   Same Supabase project and table as STRØM/POWER/PRĄD and Sneaky Bugs (public.scores, game = 'skjold' – the internal key from before the rename to Ufobang, kept so the database stays compatible). Scores go in only through the
+   Same Supabase project and table as the other Stop60 games (public.scores, game = 'skjold' – the internal key from before the rename to Ufobang, kept so the database stays compatible). Scores go in only through the
    checked function public.skjold_submit (supabase/supabase_skjold.sql: plausibility vs. waves, kills and play time, name filter, rate limits,
    salted IP hash max 24 h). Nothing is sent unless the player ticks the 16+ (18+ in India) leaderboard box; the game works fully without it. */
 var LB_URL = 'https://oqvqvpvlmmyxivqpaifl.supabase.co', LB_KEY = 'sb_publishable_qnC7OiwBa1HV7H9oBk4I9A_KUUHTOFG'; // publishable key: public by design (security = RLS + checks in the database)
@@ -1506,6 +1652,7 @@ function BOT(g, SK) { // aiming bot (debug only): used by the e2e suite and the 
 applyLang(); updMute(); setBtns(); paintShareQr();
 cv.style.backgroundImage = 'url(' + IMG.bg + ')';
 var rzT = 0; window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(layout, 60); });
+imgsReady = 5; prerender();
 layout();
 try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout); } catch (e) {}
 openMenu();
